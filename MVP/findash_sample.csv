@@ -1,0 +1,7 @@
+source_label,fiscal_year,amount_usd,source_ref
+Total sales,2024,1200,A.xlsx / Income!B4
+Sales revenue,2024,1250,B.xlsx / Income!B4
+Total sales,2025,1400,A.xlsx / Income!C4
+Sales revenue,2025,1400,B.xlsx / Income!C4
+Cost of sales,2024,800,A.xlsx / Income!B5
+Cost of sales,2025,,A.xlsx / Income!C5
