@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FinDash</title>
+    <style>
+        body { font: 1rem/1.5 system-ui, sans-serif; max-width: 52rem; margin: 2rem auto; padding: 0 1rem; }
+        button { font: inherit; padding: 0.3rem 0.8rem; }
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #bbb; padding: 0.4rem 0.6rem; text-align: left; }
+        th { background: #f1f3f5; }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>FinDash</h1>
+        <p>Harbor Toolworks workbook</p>
+        <form method="post">
+            <button type="submit">Run</button>
+        </form>
+
+        {% if label_map is defined %}
+            <h2>Line item matches</h2>
+            <dl>
+                {% for original, standard in label_map.items() %}
+                    <dt>{{ original }}</dt>
+                    <dd>{{ standard }}</dd>
+                {% endfor %}
+            </dl>
+
+            <h2>Blank Income Statement amounts</h2>
+            <ul>
+                {% for blank in blanks %}
+                    <li>{{ blank }}</li>
+                {% endfor %}
+            </ul>
+
+            <h2>Differences between sheets</h2>
+            {% for label in labels_to_review %}
+                <p>Review the Management Summary label {{ label }}.</p>
+            {% endfor %}
+            {% if differences %}
+                <ul>
+                    {% for line_item, statement, summary in differences %}
+                        <li><strong>{{ line_item }}</strong><br>{{ statement }}<br>{{ summary }}</li>
+                    {% endfor %}
+                </ul>
+
+                <h2>ChatGPT table</h2>
+                {{ table | safe }}
+            {% else %}
+                <p>The comparison found zero differences.</p>
+            {% endif %}
+        {% endif %}
+    </main>
+</body>
+</html>
