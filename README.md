@@ -71,7 +71,7 @@ The **Deal workspace** (`/deals`) reviews an acquisition target. Create a deal w
 | gpt-oss-120b (Groq) | Classifies sheets, suggests account mappings, labels add-backs, finds pitch deck claims, and writes questions and memos |
 | GPT-5.2 (OpenAI) | Deal Insights: suggests what to verify or ask the seller, and picks chart metrics (2,500-token completion cap). Also drafts client questions in Quarterly review. |
 
-Python does the checks and the math. Each model reply must be valid JSON. FinDash retries a bad reply once and then flags it for review. Without API keys, built-in rules do the model's jobs. Citations link to the original Excel cell or PDF page, and the audit log records each model call.
+Python does the checks and the math. Each Groq reply must match a JSON schema; a bad reply is retried once and then flagged for review. Without a Groq key, built-in rules do those jobs. Deal Insights needs an OpenAI key, and FinDash checks every answer and source it returns. Citations link to the original Excel cell or PDF page, and the audit log records each model call.
 
 ### Setup and running
 
@@ -83,8 +83,8 @@ git clone https://github.com/charlie-brunold/FinDash.git && cd FinDash
 
 | App | Run | Keys |
 |---|---|---|
-| Production | `cd Production && pip install -r requirements.txt && python -m flask --app main run` | `OPENAI_API_KEY`, `GROQ_API_KEY` |
-| MVP | `cd MVP && pip install -r requirements.txt && python app.py` | `OPENAI_API_KEY` |
+| Production | `cd Production && pip install -r requirements.txt && python -m flask --app main run --port 5050` | `OPENAI_API_KEY`, `GROQ_API_KEY` |
+| MVP | `cd MVP && pip install -r requirements.txt && python -m flask --app app run --port 5050` | `OPENAI_API_KEY` |
 | Prototype 1 | Open the notebook in Google Colab and run all cells | `OPENAI_API_KEY` |
 | Prototype 2 | `pip install -r Prototype2/requirements.txt && streamlit run Prototype2/app.py` | `OPENAI_API_KEY` |
 | Prototype 3 | `cd Prototype3 && pip install -r requirements.txt && streamlit run app.py` | `GROQ_API_KEY` |
@@ -143,7 +143,7 @@ The app uses Flask with Jinja templates, plain CSS and JavaScript, and a layout 
 
 gpt-oss-120b on Groq classifies sheets, suggests mappings, labels add-backs, finds CIM claims and writes questions and memos. Each reply must match a JSON schema. A bad reply is retried once and then flagged for review. Without an API key, built-in rules do these jobs. GPT-5.2 powers Deal Insights with a 2,500-token completion cap: the model picks chart metrics, and FinDash plots the deal's own values.
 
-Python computes every figure and runs every check. Mappings below 80% confidence wait for approval, and approved mappings carry over to later deals. Year-over-year swings above 20% are flagged. A CIM claim is discarded if its quote is not on its page. API keys stay on the server, and 41 automated tests cover the workflow.
+Python computes every figure and runs every check. Mappings below 80% confidence wait for approval, and approved mappings carry over to later deals. Year-over-year swings above 20% are flagged. A CIM claim is discarded if its quote is not on its page. API keys stay on the server, and 56 automated tests cover the workflow.
 
 ### 5 Metrics and Success
 
